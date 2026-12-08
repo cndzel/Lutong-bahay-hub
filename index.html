@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lutong Bahay Hub</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--green:#284c35;--dark:#183523;--orange:#e89b55;--cream:#fffaf0;--beige:#f2e9d8;--text:#444}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--cream);color:var(--text);font-family:'Poppins',sans-serif;display:flex;flex-direction:column;min-height:100vh}
+button{border:none;font-family:inherit;cursor:pointer}
+.header{width:100%;min-height:80px;padding:12px 6%;background:#fffaf0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;position:sticky;top:0;z-index:999;box-shadow:0 4px 20px rgba(0,0,0,.07);border-bottom:1px solid #eee4d3}
+.logo{color:var(--green);font-size:22px;font-weight:800;cursor:pointer}
+.logo span{color:var(--orange)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#888;text-align:center}
+.navigation{display:flex;gap:6px;flex-wrap:wrap}
+.navigation button{background:transparent;padding:10px 16px;color:var(--green);font-size:13px;font-weight:700;border-radius:25px}
+.navigation button.active{background:var(--green);color:#fff}
+.page{display:none;min-height:75vh}
+.page.active{display:block}
+.container{width:88%;max-width:1200px;margin:auto}
+.section-heading{text-align:center;margin-bottom:40px}
+.mini{color:var(--orange);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700;display:block}
+.section-heading h2{font-family:'Playfair Display',serif;color:var(--green);font-size:38px;margin:8px 0}
+.btn{background:var(--green);color:#fff;padding:14px 26px;border-radius:30px;font-weight:700;display:inline-block}
+.btn-outline{border:2px solid var(--green);background:transparent;color:var(--green);padding:12px 24px;border-radius:30px;font-weight:700;margin-left:8px}
+.hero{padding:60px 7%;display:flex;align-items:center;justify-content:space-between;gap:40px;background:linear-gradient(120deg,#fffaf0,#eee2cd)}
+.hero-content{max-width:550px}
+.hero-tag{display:inline-block;padding:8px 16px;border-radius:30px;background:#e9ddc8;color:var(--green);font-size:12px;font-weight:700;margin-bottom:20px}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,60px);line-height:1.15;color:var(--green)}
+.hero h1 span{color:var(--orange)}
+.hero p{margin:20px 0 28px;line-height:1.8;color:#777}
+.hero-image{width:45%;position:relative}
+.hero-image img{width:100%;height:400px;object-fit:cover;border-radius:45% 45% 20px 20px;box-shadow:15px 15px 0 #d9b98e}
+.hero-note{position:absolute;bottom:20px;left:-25px;padding:15px 20px;background:#fff;border-radius:15px;color:var(--green);box-shadow:0 5px 20px rgba(0,0,0,.1);font-size:13px;font-weight:700}
+.features,.about-section,.recipes-section,.ingredients-section,.contact-section,.recipe-detail{padding:60px 0}
+.feature-grid,.recipe-grid,.ingredient-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.feature-card{padding:35px 25px;background:#fff;border-radius:18px;text-align:center;border-bottom:4px solid var(--orange);box-shadow:0 5px 25px rgba(0,0,0,.04)}
+.feature-icon{font-size:36px;margin-bottom:12px}
+.feature-card h3{color:var(--green);margin-bottom:10px}
+.feature-card p{color:#888;font-size:13px;line-height:1.7}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:50px}
+.about-grid img{width:100%;height:400px;object-fit:cover;border-radius:20px;box-shadow:15px 15px 0 var(--beige)}
+.about-text h2{font-family:'Playfair Display',serif;font-size:40px;color:var(--green);margin:12px 0}
+.about-text p{line-height:1.9;color:#777;margin-bottom:16px}
+.recipe-card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 5px 25px rgba(0,0,0,.05)}
+.recipe-card img{width:100%;height:220px;object-fit:cover}
+.recipe-info{padding:22px}
+.recipe-label{color:var(--orange);font-size:11px;letter-spacing:2px;font-weight:700}
+.recipe-info h3{font-family:'Playfair Display',serif;font-size:24px;color:var(--green);margin:8px 0}
+.recipe-info p{color:#888;font-size:13px;line-height:1.7;margin-bottom:18px}
+.recipe-info button{width:100%}
+.ingredient-card{padding:25px;background:#fff;border-radius:15px;border-left:5px solid var(--orange);box-shadow:0 5px 20px rgba(0,0,0,.04)}
+.ingredient-card h3{color:var(--green);margin-bottom:8px}
+.ingredient-card p{color:#888;font-size:13px;line-height:1.7}
+.back-button{color:var(--green);background:transparent;font-weight:700;font-size:14px;margin-bottom:20px}
+.recipe-heading{text-align:center;margin-bottom:25px}
+.recipe-heading h1{font-family:'Playfair Display',serif;color:var(--green);font-size:40px}
+.recipe-cover{width:100%;height:320px;object-fit:cover;border-radius:20px;margin-bottom:25px}
+.recipe-navigation{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:25px}
+.recipe-navigation button{background:#eee6d7;color:var(--green);padding:11px 18px;border-radius:30px;font-weight:700;font-size:13px}
+.recipe-navigation button.active{background:var(--green);color:#fff}
+.recipe-tab{display:none;padding:30px;background:#fff;border-radius:18px;box-shadow:0 5px 25px rgba(0,0,0,.04)}
+.recipe-tab.active{display:block}
+.recipe-tab h2{font-family:'Playfair Display',serif;font-size:26px;color:var(--green);margin-bottom:15px}
+.recipe-tab ul,.recipe-tab ol{padding-left:22px;line-height:2.2}
+.budget-table{width:100%;border-collapse:collapse;margin:15px 0}
+.budget-table th,.budget-table td{padding:12px;text-align:left;border-bottom:1px solid #eee4d3}
+.budget-table th{background:var(--beige);color:var(--green)}
+.budget-total{font-size:18px;font-weight:800;color:var(--green);text-align:right;margin-top:15px}
+.video-frame{width:100%;height:300px;border:none;border-radius:15px;margin-top:15px;background:#000}
+.contact-box{background:#fff;max-width:600px;margin:auto;padding:35px;border-radius:20px;box-shadow:0 5px 25px rgba(0,0,0,.05)}
+.contact-box h2{font-family:'Playfair Display',serif;color:var(--green);font-size:26px;text-align:center;margin-bottom:20px}
+.contact-box input,.contact-box textarea{width:100%;padding:14px;margin-bottom:14px;border:1px solid #eee4d3;background:var(--cream);border-radius:10px;font-family:inherit}
+footer{background:var(--dark);color:#fff;text-align:center;padding:40px 6%;margin-top:auto}
+footer h2{font-size:22px;margin-bottom:8px}
+footer h2 span{color:var(--orange)}
+footer p{color:#bbb;font-size:13px;max-width:500px;margin:0 auto 12px}
+.footer-links button{background:transparent;color:#ddd;margin:0 8px;font-size:13px}
+@media(max-width:850px){.hero,.about-grid,.feature-grid,.recipe-grid,.ingredient-grid{grid-template-columns:1fr;flex-direction:column}.hero-image{width:100%}.hero-note{left:10px}.header{justify-content:center;gap:10px}}
+</style>
+</head>
+<body>
+    <header class="header">
+  <div class="logo" onclick="showPage('home')">Lutong<span>Bahay</span> Hub<small>COOK • LEARN • ENJOY</small></div>
+  <nav class="navigation">
+    <button id="btn-home" class="active" onclick="showPage('home')">Home</button>
+    <button id="btn-about" onclick="showPage('about')">About Us</button>
+    <button id="btn-recipes" onclick="showPage('recipes')">Recipes</button>
+    <button id="btn-ingredients" onclick="showPage('ingredients')">Ingredients</button>
+    <button id="btn-contact" onclick="showPage('contact')">Contact</button>
+  </nav>
+</header>
+<section class="page active" id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">YOUR EVERYDAY COOKING COMPANION</div>
+      <h1>Bringing the Taste of <span>Home</span> to Your Table.</h1>
+      <p>Discover affordable Filipino recipes, learn simple cooking techniques, and create delicious meals right in your kitchen. Because good food doesn't have to be expensive!</p>
+      <button class="btn" onclick="showPage('recipes')">Explore Recipes →</button>
+      <button class="btn-outline" onclick="showPage('about')">Learn More</button>
+    </div>
+    <div class="hero-image">
+      <img src="https://unsplash.com" alt="Homemade food">
+      <div class="hero-note">🍲 Made with love, served at home.</div>
+    </div>
+  </div>
+  <div class="features container">
+    <div class="section-heading"><span class="mini">WHAT WE OFFER</span><h2>Cooking Made Simple</h2><p>Everything you need to start your cooking journey.</p></div>
+    <div class="feature-grid">
+      <div class="feature-card"><div class="feature-icon">🍲</div><h3>Budget-Friendly Meals</h3><p>Enjoy delicious meals without spending beyond your budget.</p></div>
+      <div class="feature-card"><div class="feature-icon">📖</div><h3>Easy Recipes</h3><p>Follow beginner-friendly instructions and ingredient lists.</p></div>
+      <div class="feature-card"><div class="feature-icon">🎥</div><h3>Video Tutorials</h3><p>Learn how to cook through visual demonstrations.</p></div>
+    </div>
+  </div>
+</section>
+<section class="page" id="about">
+  <div class="about-section container">
+    <div class="about-grid">
+      <img src="https://unsplash.com" alt="Home kitchen">
+      <div class="about-text">
+        <span class="mini">OUR STORY</span>
+        <h2>About Lutong Bahay Hub</h2>
+        <p>Lutong Bahay Hub is a website created to help young people, beginners, and individuals who want to learn how to cook.</p>
+        <p>Our purpose is to make cooking easier, more accessible, and affordable by providing simple Filipino recipes, complete ingredients, estimated budgets, and step-by-step cooking instructions.</p>
+        <p>We believe that cooking is a life skill everyone can learn. You don't need to be a professional chef to prepare something delicious!</p>
+        <button class="btn" onclick="showPage('recipes')">Discover Our Recipes</button>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="page" id="recipes">
+  <div class="recipes-section container">
+    <div class="section-heading"><span class="mini">OUR COLLECTION</span><h2>Filipino Recipes</h2><p>Discover your next homemade favorite.</p></div>
+    <div class="recipe-grid">
+      <div class="recipe-card"><img src="https://unsplash.com" alt="Chicken Adobo"><div class="recipe-info"><div class="recipe-label">FILIPINO CLASSIC</div><h3>Chicken Adobo</h3><p>A delicious Filipino favorite cooked with soy sauce, vinegar, garlic, and spices.</p><button class="btn" onclick="openRecipe(1)">View Recipe →</button></div></div>
+      <div class="recipe-card"><img src="https://unsplash.com" alt="Pancit Canton"><div class="recipe-info"><div class="recipe-label">BUDGET-FRIENDLY</div><h3>Pancit Canton</h3><p>A flavorful noodle dish mixed with vegetables and savory seasonings.</p><button class="btn" onclick="openRecipe(2)">View Recipe →</button></div></div>
+      <div class="recipe-card"><img src="https://unsplash.com" alt="Pork Sinigang"><div class="recipe-info"><div class="recipe-label">HOMEMADE FAVORITE</div><h3>Pork Sinigang</h3><p>A comforting Filipino sour soup with pork and fresh vegetables.</p><button class="btn" onclick="openRecipe(3)">View Recipe →</button></div></div>
+    </div>
+  </div>
+</section>
+<section class="page" id="ingredients">
+  <div class="ingredients-section container">
+    <div class="section-heading"><span class="mini">COOKING ESSENTIALS</span><h2>Ingredients Guide</h2><p>Explore the ingredients used in our featured recipes.</p></div>
+    <div class="ingredient-grid">
+      <div class="ingredient-card"><h3>🧄 Garlic</h3><p>Commonly used to add aroma and flavor to Filipino dishes.</p></div>
+      <div class="ingredient-card"><h3>🧅 Onion</h3><p>A basic ingredient used in sautéing and preparing savory meals.</p></div>
+      <div class="ingredient-card"><h3>🥕 Carrots</h3><p>Add color, texture, and nutrients to different recipes.</p></div>
+      <div class="ingredient-card"><h3>🥬 Cabbage</h3><p>A leafy vegetable commonly used in noodles and soups.</p></div>
+      <div class="ingredient-card"><h3>🍗 Chicken</h3><p>A versatile source of protein used in many Filipino dishes.</p></div>
+      <div class="ingredient-card"><h3>🍅 Tomatoes</h3><p>Provide a fresh, slightly tangy flavor to different dishes.</p></div>
+      <div class="ingredient-card"><h3>🍆 Eggplant</h3><p>A popular vegetable used in Filipino meals and stews.</p></div>
+      <div class="ingredient-card"><h3>🌶️ Chili</h3><p>Adds a spicy kick and extra flavor to certain dishes.</p></div>
+      <div class="ingredient-card"><h3>🍚 Rice</h3><p>A staple food commonly served alongside Filipino viands.</p></div>
+    </div>
+  </div>
+</section>
+<section class="page" id="contact">
+  <div class="contact-section container">
+    <div class="section-heading"><span class="mini">LET'S CONNECT</span><h2>Get in Touch</h2><p>We would love to hear your thoughts and suggestions!</p></div>
+    <div class="contact-box">
+      <h2>Send Us a Message</h2>
+      <form onsubmit="event.preventDefault();alert('Thank you for reaching out to Lutong Bahay Hub!');this.reset();">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email Address" required>
+        <input type="text" placeholder="Subject" required>
+        <textarea rows="4" placeholder="Write your message here..." required></textarea>
+        <button type="submit" class="btn">Send Message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+<section class="page" id="recipe-detail">
+  <div class="recipe-detail container">
+    <button class="back-button" onclick="showPage('recipes')">← Back to Recipes</button>
+    <div class="recipe-heading"><h1 id="recipe-title"></h1><p id="recipe-description"></p></div>
+    <img class="recipe-cover" id="recipe-cover" alt="Recipe">
+    <div class="recipe-navigation">
+      <button class="active" onclick="showRecipeTab('overview')">Overview</button>
+      <button onclick="showRecipeTab('ingredients-tab')">Ingredients</button>
+      <button onclick="showRecipeTab('instructions')">Instructions</button>
+      <button onclick="showRecipeTab('budget')">Budget</button>
+      <button onclick="showRecipeTab('video')">Video Tutorial</button>
+    </div>
+    <div class="recipe-tab active" id="overview"><h2>About This Dish</h2><p id="overview-text"></p></div>
+    <div class="recipe-tab" id="ingredients-tab"><h2>Complete Ingredients</h2><ul id="ingredient-list"></ul></div>
+    <div class="recipe-tab" id="instructions"><h2>Step-by-Step Instructions</h2><ol id="instruction-list"></ol></div>
+    <div class="recipe-tab" id="budget"><h2>Estimated Expenses</h2><p>Prices are sample estimates and may vary depending on location.</p><table class="budget-table"><thead><tr><th>Ingredients</th><th>Estimated Cost</th></tr></thead><tbody id="budget-list"></tbody></table><div class="budget-total">Total Estimated Budget: <span id="total-budget">₱0</span></div></div>
+    <div class="recipe-tab" id="video"><h2>Video Tutorial</h2><p>Watch the video demonstration to guide you through the recipe.</p><iframe id="recipe-video" class="video-frame" src="" allowfullscreen></iframe></div>
+  </div>
+</section>
+<footer>
+  <h2>Lutong<span>Bahay</span> Hub</h2>
+  <p>Making cooking simple, affordable, and enjoyable for everyone.</p>
+  <div class="footer-links">
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('about')">About Us</button>
+    <button onclick="showPage('recipes')">Recipes</button>
+    <button onclick="showPage('ingredients')">Ingredients</button>
+    <button onclick="showPage('contact')">Contact</button>
+  </div>
+  <p>© 2026 Lutong Bahay Hub. All Rights Reserved.</p>
+</footer>
+<script>
+const recipes=[
+{id:1,name:"Chicken Adobo",description:"A delicious Filipino favorite cooked with soy sauce, vinegar, garlic, and spices.",image:"https://unsplash.com",overview:"Chicken Adobo is one of the most popular Filipino dishes. It is known for its savory, slightly sour, and flavorful sauce. This beginner-friendly recipe is perfect for anyone learning how to cook Filipino food.",ingredients:["½ kilo chicken","¼ cup soy sauce","¼ cup vinegar","1 cup water","5 cloves garlic, crushed","1 onion, sliced","2 pieces bay leaves","1 teaspoon whole peppercorn","1 tablespoon cooking oil"],instructions:["Prepare and wash the chicken properly.","Marinate the chicken in soy sauce and garlic for at least 15 minutes.","Heat cooking oil in a pan.","Sauté the garlic and onion until fragrant.","Add the marinated chicken and cook until lightly browned.","Pour in the vinegar and water. Add bay leaves and peppercorn.","Let it simmer until the chicken is tender and fully cooked.","Taste the sauce and adjust the seasoning if needed.","Serve hot with steamed rice."],budget:[{name:"½ kilo chicken",price:110},{name:"Soy sauce",price:10},{name:"Vinegar",price:8},{name:"Garlic and onion",price:15},{name:"Bay leaves and peppercorn",price:5},{name:"Cooking oil",price:8}],video:"https://youtube.com"},
+{id:2,name:"Pancit Canton",description:"A flavorful noodle dish mixed with vegetables and savory seasonings.",image:"https://unsplash.com",overview:"Pancit Canton is a popular Filipino noodle dish often served during celebrations and family gatherings. It combines noodles, vegetables, and seasonings into one satisfying meal.",ingredients:["1 pack pancit canton noodles","100 grams chicken, sliced","1 carrot, sliced","½ cabbage, chopped","1 onion, sliced","3 cloves garlic, minced","2 tablespoons soy sauce","2 cups water","1 tablespoon cooking oil"],instructions:["Prepare and slice all the vegetables.","Heat oil in a pan.","Sauté garlic and onion until fragrant.","Add the chicken and cook thoroughly.","Add carrots and cabbage. Stir-fry briefly.","Pour in water and soy sauce.","Add the pancit canton noodles.","Mix until the noodles absorb the sauce and become tender.","Serve while warm."],budget:[{name:"Pancit canton noodles",price:25},{name:"Chicken",price:35},{name:"Carrots",price:10},{name:"Cabbage",price:15},{name:"Garlic and onion",price:10},{name:"Soy sauce and oil",price:10}],video:"https://youtube.com"},
+{id:3,name:"Pork Sinigang",description:"A comforting Filipino sour soup with pork and fresh vegetables.",image:"https://unsplash.com",overview:"Pork Sinigang is a traditional Filipino sour soup known for its comforting and refreshing broth. It is usually prepared with pork, vegetables, and tamarind-based seasoning.",ingredients:["½ kilo pork","1 pack sinigang mix","1 radish, sliced","1 tomato, quartered","1 onion, sliced","1 bundle kangkong","5 cups water","2 pieces green chili","Fish sauce to taste"],instructions:["Wash and prepare the pork and vegetables.","Place the pork in a pot with water.","Bring to a boil and remove any scum from the surface.","Add onion and tomatoes.","Simmer until the pork becomes tender.","Add radish and cook until slightly soft.","Add the sinigang mix and stir well.","Add green chili and kangkong.","Season with fish sauce according to taste.","Serve hot with rice."],budget:[{name:"½ kilo pork",price:150},{name:"Sinigang mix",price:15},{name:"Radish",price:15},{name:"Tomato and onion",price:15},{name:"Kangkong",price:15},{name:"Green chili",price:5}],video:"https://youtube.com"}
+];
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.navigation button').forEach(b=>b.classList.remove('active'));var btn=document.getElementById('btn-'+id);if(btn)btn.classList.add('active');window.scrollTo(0,0)}
+function openRecipe(id){const r=recipes.find(x=>x.id===id);document.getElementById("recipe-title").textContent=r.name;document.getElementById("recipe-description").textContent=r.description;document.getElementById("recipe-cover").src=r.image;document.getElementById("overview-text").textContent=r.overview;document.getElementById("ingredient-list").innerHTML=r.ingredients.map(i=>`<li>${i}</li>`).join("");document.getElementById("instruction-list").innerHTML=r.instructions.map(i=>`<li>${i}</li>`).join("");document.getElementById("budget-list").i
